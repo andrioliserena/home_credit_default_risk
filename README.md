@@ -28,9 +28,19 @@ analysis, feature preparation, model comparison, and evaluation.
 
 ## Run locally
 
-Install the project dependencies with `uv sync`. Download the required dataset
-separately and place `application_train.csv` at
-`data/application_train.csv`. Then open the notebook in Jupyter. To run the
+The source dataset is not included in this repository. It contains applicant-
+level financial records, so it has been left out for data privacy and security
+and to avoid redistributing it outside its official usage terms.
+
+To reproduce the analysis, create or sign in to a Kaggle account, review and
+accept the rules for the
+[Home Credit Default Risk competition](https://www.kaggle.com/competitions/home-credit-default-risk/data),
+then download `application_train.csv` from its Data tab. Google sign-in may
+be available for Kaggle accounts, but the dataset and its rules are provided
+by Kaggle.
+
+Install the project dependencies with `uv sync`, then place the downloaded
+file at `data/application_train.csv`. Open the notebook in Jupyter. To run the
 LightGBM search from a terminal:
 
 ```bash
@@ -43,6 +53,7 @@ for model selection and should not be treated as an unbiased final estimate.
 ## Data handling
 
 This repository contains project code and aggregate analysis, not row-level
-applicant records, identifiers, or predictions. Source data must be obtained
-separately and kept local. CSV files, spreadsheets, and common dataset formats
-are ignored by Git; do not commit applicant-level data or results.
+applicant records, identifiers, or predictions. Keep downloaded data local,
+follow the competition's usage rules, and do not commit or redistribute the
+dataset. CSV files, spreadsheets, and common dataset formats are ignored by
+Git.

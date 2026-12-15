@@ -1,8 +1,48 @@
 # Home Credit Default Risk
 
-The project analysis and modeling are in [EDA_and_Modeling.ipynb](EDA_and_Modeling.ipynb).
-The project presentation is [Home Credit: Who Can We Safely Lend To?](Home%20Credit%20who%20can%20we%20safely%20lend%20to.pdf).
+This project explores how machine-learning models can estimate the risk of a
+loan applicant experiencing payment difficulties. It covers exploratory data
+analysis, feature preparation, model comparison, and evaluation.
 
-Keep source datasets and applicant-level predictions out of version control.
-Place local data under `data/`; CSV files, spreadsheets, and common dataset
-formats are ignored by Git.
+## Project workflow
+
+1. Split the data into training, validation, and test sets.
+2. Check data quality, missing values, target imbalance, unusual values, and
+   relationships between features.
+3. Clean selected category and employment fields, and create features such as
+   credit-to-income and external-score aggregates.
+4. Train logistic regression as a baseline, then compare tree-based models.
+   LightGBM is tuned with Optuna; XGBoost is included as a comparison.
+5. Evaluate discrimination and probability quality with ROC AUC, precision-
+   recall AUC, Brier score, calibration plots, and risk groups. The held-out
+   test split is reserved for the final evaluation.
+
+## Project files
+
+- [EDA and Modeling notebook](EDA_and_Modeling.ipynb) — analysis, feature
+  preparation, model training, comparison, and interpretation.
+- [Project presentation](Home%20Credit%20who%20can%20we%20safely%20lend%20to.pdf)
+  — summary of the project and findings.
+- [LightGBM tuning script](tune_lightgbm.py) — repeatable Optuna search using
+  the same preparation and validation approach as the notebook.
+
+## Run locally
+
+Install the project dependencies with `uv sync`. Download the required dataset
+separately and place `application_train.csv` at
+`data/application_train.csv`. Then open the notebook in Jupyter. To run the
+LightGBM search from a terminal:
+
+```bash
+uv run python tune_lightgbm.py --trials 100
+```
+
+Tuning evaluates configurations on the validation split; those scores are used
+for model selection and should not be treated as an unbiased final estimate.
+
+## Data handling
+
+This repository contains project code and aggregate analysis, not row-level
+applicant records, identifiers, or predictions. Source data must be obtained
+separately and kept local. CSV files, spreadsheets, and common dataset formats
+are ignored by Git; do not commit applicant-level data or results.

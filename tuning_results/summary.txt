@@ -1,0 +1,87 @@
+LIGHTGBM TUNING · no explicit penalties (reg_alpha, reg_lambda, min_split_gain, cat_l2 at defaults)
+Judged on the VALIDATION split -> tuned validation scores are optimistic. Test split untouched.
+Trials: 100 · balanced scale_pos_weight = 11.48
+
+== Final parameters ==
+{
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "max_depth": 4,
+  "min_child_samples": 104,
+  "min_child_weight": 0.18566589095640082,
+  "subsample": 0.8423406601920628,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.30073020223764263,
+  "max_bin": 511,
+  "cat_smooth": 31.874704695051328,
+  "max_cat_to_onehot": 29,
+  "scale_pos_weight": 1.0
+}
+
+== Default vs tuned (validation) ==
+                      LightGBM · default  LightGBM · tuned
+roc_auc_valid                     0.7656            0.7733
+roc_auc_train                     0.8425            0.8307
+train_valid_gap                   0.0768            0.0574
+pr_auc_valid                      0.2509            0.2565
+brier_valid                       0.0697            0.0694
+mean_pred_prob_valid              0.0800            0.0801
+trees                           263.0000          957.0000
+seconds                           6.4245           14.5849
+
+== Learning rate (Step 9) ==
+               roc_auc_valid  roc_auc_train  train_valid_gap  pr_auc_valid  brier_valid  mean_pred_prob_valid  trees  seconds
+learning_rate                                                                                                                
+0.0500                0.7733         0.8307           0.0574        0.2565       0.0694                0.0801    957  14.5265
+0.0200                0.7724         0.8159           0.0435        0.2572       0.0694                0.0802   1673  24.2165
+0.0100                0.7727         0.8146           0.0419        0.2569       0.0694                0.0802   3183  45.7788
+
+== Seed noise, final settings (Step 10) ==
+      roc_auc_valid  roc_auc_train  train_valid_gap  pr_auc_valid  brier_valid  mean_pred_prob_valid  trees  seconds
+seed                                                                                                                
+0            0.7728         0.8376           0.0648        0.2553       0.0694                0.0801   1107  16.4261
+1            0.7724         0.8277           0.0553        0.2559       0.0694                0.0801    898  13.2610
+2            0.7723         0.8161           0.0439        0.2567       0.0694                0.0803    697  11.3127
+3            0.7701         0.8037           0.0336        0.2539       0.0695                0.0803    486   8.3034
+4            0.7723         0.8187           0.0464        0.2566       0.0694                0.0802    741  12.3393
+mean AUC 0.7720 · std 0.0011
+
+== Setting importance (fANOVA) ==
+cat_smooth          0.2720
+num_leaves          0.2140
+colsample_bytree    0.1650
+min_child_samples   0.1460
+min_child_weight    0.0590
+max_cat_to_onehot   0.0560
+max_depth           0.0350
+subsample           0.0330
+max_bin             0.0130
+weighting           0.0070
+
+== Top 10 trials ==
+ number  value  cat_smooth  colsample_bytree  max_bin  max_cat_to_onehot  max_depth  min_child_samples  min_child_weight  num_leaves  subsample weighting
+     56 0.7733     31.8747            0.3007      511                 29          4                104            0.1857          31     0.8423      none
+     60 0.7729     37.5700            0.2090      511                 18          4                 52            0.2939          31     0.8568      none
+     99 0.7728     44.3328            0.2712      511                 23          4                 61            0.6872          38     0.9093      none
+     76 0.7727     45.8991            0.3282      511                 22          4                 59            0.2315          32     0.9674      none
+     32 0.7727     49.8778            0.3741      511                 26          4                 56            0.2141          20     0.8823      none
+     66 0.7727     74.1954            0.2384      511                 23          4                 75            0.4943          25     0.9185      none
+     93 0.7726     42.9346            0.2548      511                 19          4                 95            0.1192          33     0.8756      none
+     95 0.7725     59.7767            0.2731      511                 23          4                 59            0.3831          38     0.9236      none
+     81 0.7725     45.4761            0.2554      511                 28          4                 68            0.1866          28     0.8278      none
+     97 0.7725     44.3852            0.2427      511                 24          4                 91            0.9852          25     0.9077      none
+
+== Calibration, 10 risk groups (validation) ==
+      default         tuned       
+         pred actual   pred actual
+group                             
+0      0.0136 0.0115 0.0103 0.0111
+1      0.0213 0.0208 0.0188 0.0182
+2      0.0280 0.0221 0.0264 0.0225
+3      0.0356 0.0388 0.0347 0.0347
+4      0.0448 0.0462 0.0448 0.0434
+5      0.0570 0.0622 0.0577 0.0609
+6      0.0743 0.0796 0.0752 0.0802
+7      0.1002 0.1154 0.1013 0.1167
+8      0.1455 0.1604 0.1469 0.1626
+9      0.2795 0.2794 0.2851 0.2861

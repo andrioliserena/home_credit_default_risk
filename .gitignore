@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+/data/
+
+# Local datasets and applicant-level artifacts
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.csv
+*.pkl
+*.pickle
+*.parquet
+*.feather
